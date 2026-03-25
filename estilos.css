@@ -1,0 +1,59 @@
+:root {
+    --rojo: #ff0000;
+    --verde: #00ff00;
+    --azul-oscuro: #1c2833;
+}
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #000;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.contenedor-fase { display: none; text-align: center; width: 90%; max-width: 450px; color: white; z-index: 10; }
+.contenedor-fase.active { display: block; }
+
+body.fase-confesion { background: var(--azul-oscuro); transition: background 1s; }
+body.fase-trivia { background: #2c3e50; transition: background 1s; }
+body.fase-final { background: #f4f4f4; transition: background 1.5s; }
+
+.full-screen-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: black; z-index: 1000; flex-direction: column;
+    justify-content: center; align-items: center; color: white; font-size: 1.5rem;
+}
+
+.amenaza-card { border: 2px solid var(--rojo); padding: 30px; background: #000; color: var(--rojo) !important; }
+.contador { font-size: 5rem; margin: 20px 0; font-weight: bold; }
+.blink { animation: parpadeo 0.5s infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+.trivia-card, .final-card {
+    background: white; color: #222; padding: 40px 30px; border-radius: 15px;
+    font-family: Arial, sans-serif; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.pregunta-final { transition: all 0.3s ease; margin-bottom: 30px; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+
+.contenedor-botones-fijo {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px;
+}
+
+.btn { padding: 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; margin: 5px 0; width: 100%; transition: transform 0.2s, background 0.3s; }
+.btn-continuar { background: transparent; border: 1px solid white; color: white; margin-top: 20px; }
+.btn-opcion { background: #f0f0f0; color: #333; }
+.btn-arrepentirse { background: var(--rojo); color: white; text-transform: uppercase; }
+.btn-final { background: #1a1a1a; color: white; }
+
+#btn-no { background: #e0e0e0; color: #888; }
+#btn-si:hover { background: #000; }
+
+.barra-progreso { width: 100%; height: 8px; background: #222; border-radius: 4px; overflow: hidden; margin-top: 25px; }
+.progreso-llenado { width: 0%; height: 100%; background: var(--rojo); animation: carga 10s linear forwards; }
+@keyframes carga { to { width: 100%; } }
+
+.divisor { border: 0; border-top: 1px solid #eee; margin: 25px 0; }
+.subtexto-hacker { font-style: italic; color: #bdc3c7; margin: 15px 0; font-size: 0.9rem; }
+.btn-reiniciar { background: #333; color: #fff; width: auto; padding: 12px 25px; margin-top: 20px; }
+#matrix-bg { position: fixed; top: 0; left: 0; z-index: 1; opacity: 0.25; }

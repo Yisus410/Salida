@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System_Critical_Error</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <canvas id="matrix-bg"></canvas>
+
+    <div id="blackout" class="full-screen-overlay" style="display: none;">
+        <p>SISTEMA ELIMINADO</p>
+        <button class="btn btn-reiniciar" onclick="location.reload()">Reiniciar Terminal</button>
+    </div>
+
+    <div id="seccion-hackeo" class="contenedor-fase active">
+        <div class="mensaje-virus"><span id="texto-virus"></span></div>
+        <div class="barra-progreso"><div class="progreso-llenado"></div></div>
+        <p class="status-text">Clonando sistema... <span id="porcentaje">0</span>%</p>
+    </div>
+
+    <div id="seccion-confesion" class="contenedor-fase">
+        <p>Tranquila no te asustes no soy capaz de hacer eso...</p>
+        <p class="subtexto-hacker">Bueno, aun no, estoy aprendiendo todavía a hacer eso.</p>
+        <button class="btn btn-continuar" onclick="iniciarTrivia()">Continuar</button>
+    </div>
+
+    <div id="seccion-trivia" class="contenedor-fase trivia-card">
+        <h2>Ahora si, hola como estas</h2>
+        <p>¿Vas a estar ocupada este fin de semana?</p>
+        <div class="opciones-trivia">
+            <button class="btn btn-opcion" onclick="verificarOcupada(false)">No, no estaré ocupada</button>
+            <button class="btn btn-opcion" onclick="verificarOcupada(true)">Sí, estaré ocupada</button>
+        </div>
+    </div>
+
+    <div id="seccion-amenaza" class="contenedor-fase amenaza-card">
+        <h1 class="blink">¡ERROR CRÍTICO!</h1>
+        <p>Respuesta no satisfactoria detectada.</p>
+        <p>Iniciando borrado de sistema en:</p>
+        <div id="cuenta-regresiva" class="contador">10</div>
+        <button class="btn btn-arrepentirse" onclick="regresarATrivia()">CAMBIAR DE OPINIÓN</button>
+    </div>
+
+    <div id="seccion-principal" class="contenedor-fase final-card">
+        <div id="contenido-final">
+            <h1>Acceso Concedido</h1>
+            <hr class="divisor">
+            <p id="texto-invitacion" class="pregunta-final">¿Entonces me acompañarías a comer un Arroz Chino brutal?</p>
+            
+            <div class="contenedor-botones-fijo">
+                <button id="btn-si" class="btn btn-final" onclick="aceptar()">SÍ, VAMOS</button>
+                <button id="btn-no" class="btn btn-final" onclick="procesarNo()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mensajeOriginal = "Hola como estas, esto es un virus para clonar tu telefono y poder usarlo en tu contra";
+        const tiempoHackeoMs = 10000;
+        let temporizadorAmenaza;
+        let nivelInsistencia = 0;
+        let tamañoTexto = 1.1;
+        let escalaNo = 1;
+
+        const frasesNo = [
+            "¿Segura?",
+            "¿Ni siquiera por unas lumpias?",
+            "Piénsalo bien...",
+            "Me vas a dejar con las ganas del arroz...",
+            "Última oportunidad...",
+            "¡Ya no puedes decir que no!",
+            "El sistema se va a poner muy triste",
+            "Di que sí por favor"
+        ];
+
+        // MATRIX BACKGROUND
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight; canvas.width = window.innerWidth;
+        const caracteres = "010101"; const matriz = caracteres.split("");
+        const tamañoFuente = 14; const columnas = canvas.width / tamañoFuente;
+        const gotas = []; for (let x = 0; x < columnas; x++) gotas[x] = 1;
+
+        function dibujarMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0"; ctx.font = tamañoFuente + "px arial";
+            for (let i = 0; i < gotas.length; i++) {
+                const texto = matriz[Math.floor(Math.random() * matriz.length)];
+                ctx.fillText(texto, i * tamañoFuente, gotas[i] * tamañoFuente);
+                if (gotas[i] * tamañoFuente > canvas.height && Math.random() > 0.975) gotas[i] = 0;
+                gotas[i]++;
+            }
+        }
+        const intervaloMatrix = setInterval(dibujarMatrix, 35);
+
+        // TYPEWRITER
+        let index = 0;
+        function escribirTexto() {
+            if (index < mensajeOriginal.length) {
+                document.getElementById('texto-virus').textContent += mensajeOriginal.charAt(index);
+                index++; setTimeout(escribirTexto, 50);
+            }
+        }
+
+        // LÓGICA DE TIEMPO
+        let porcentajeNum = 0;
+        const intervaloPorcentaje = setInterval(() => {
+            porcentajeNum++; 
+            if(document.getElementById('porcentaje')) document.getElementById('porcentaje').textContent = porcentajeNum;
+            if(porcentajeNum >= 100) clearInterval(intervaloPorcentaje);
+        }, tiempoHackeoMs / 100);
+
+        setTimeout(() => {
+            document.getElementById('seccion-hackeo').classList.remove('active');
+            document.getElementById('matrix-bg').style.display = 'none';
+            document.body.classList.add('fase-confesion');
+            document.getElementById('seccion-confesion').classList.add('active');
+            clearInterval(intervaloMatrix);
+        }, tiempoHackeoMs);
+
+        // NAVEGACIÓN
+        function iniciarTrivia() {
+            document.body.className = 'fase-trivia';
+            document.getElementById('seccion-confesion').classList.remove('active');
+            document.getElementById('seccion-trivia').classList.add('active');
+        }
+
+        function verificarOcupada(estaOcupada) {
+            document.getElementById('seccion-trivia').classList.remove('active');
+            if(!estaOcupada) {
+                document.getElementById('seccion-principal').classList.add('active');
+                document.body.className = 'fase-final';
+            } else {
+                document.getElementById('seccion-amenaza').classList.add('active');
+                document.body.style.backgroundColor = "#000";
+                iniciarCuentaRegresiva();
+            }
+        }
+
+        function iniciarCuentaRegresiva() {
+            let tiempo = 10;
+            const display = document.getElementById('cuenta-regresiva');
+            temporizadorAmenaza = setInterval(() => {
+                tiempo--; display.textContent = tiempo;
+                if(tiempo <= 0) {
+                    clearInterval(temporizadorAmenaza);
+                    document.getElementById('seccion-amenaza').classList.remove('active');
+                    document.getElementById('blackout').style.display = 'flex';
+                }
+            }, 1000);
+        }
+
+        function regresarATrivia() {
+            clearInterval(temporizadorAmenaza);
+            document.getElementById('seccion-amenaza').classList.remove('active');
+            document.getElementById('seccion-trivia').classList.add('active');
+            document.body.className = 'fase-trivia';
+        }
+
+        // DINÁMICA DEL NO
+        function procesarNo() {
+            nivelInsistencia++;
+            const textoInv = document.getElementById('texto-invitacion');
+            
+            // Crecer texto gradualmente
+            tamañoTexto += 0.22;
+            textoInv.style.fontSize = tamañoTexto + "rem";
+
+            // Cambiar frase
+            if (nivelInsistencia < frasesNo.length) {
+                textoInv.textContent = frasesNo[nivelInsistencia];
+            } else {
+                textoInv.textContent = "¡YA DI QUE SÍ!";
+            }
+
+            // Achicar botón NO
+            const btnNo = document.getElementById('btn-no');
+            escalaNo -= 0.12;
+            if (escalaNo < 0.35) escalaNo = 0.35; 
+            btnNo.style.transform = `scale(${escalaNo})`;
+            
+            // Agranda un poco el SI para ayudar
+            const btnSi = document.getElementById('btn-si');
+            btnSi.style.transform = `scale(${1 + (nivelInsistencia * 0.08)})`;
+        }
+
+        function aceptar() {
+            const contenido = document.getElementById('contenido-final');
+            contenido.innerHTML = `
+                <h1>Excelente</h1>
+                <hr class="divisor">
+                <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 25px;">Ahora me puedes escribir al ws chao</p>
+                <button class="btn btn-final" onclick="window.location.href='https://wa.me/584122725080?text=Hola!%20Acepto%20el%20arroz%20chino%20hacker%20%F0%9F%8D%9C'">Escribir al WhatsApp</button>
+            `;
+        }
+
+        window.onload = escribirTexto;
+    </script>
+</body>
+</html>
